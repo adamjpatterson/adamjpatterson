@@ -1,0 +1,362 @@
+# Resource: . (Adam Patterson GitHub profile repository)
+# Scope: Tracked and nonignored untracked files. Covers README projects,
+# résumé highlights, license, transport diagram, and the installed graph skill
+# at the artifact level. Ignored untracked files, Git history, linked repository
+# contents, personal contact details, and the generated output are excluded.
+# Relative source IRIs resolve from this graph file.
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix kg: <https://github.com/adamjpatterson/adamjpatterson#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+
+kg:Project a rdfs:Class ;
+    rdfs:label "Project" ;
+    rdfs:comment "A public project listed in the profile README." .
+
+kg:ProjectCategory a rdfs:Class ;
+    rdfs:label "Project Category" ;
+    rdfs:comment "An editorial grouping of projects in the profile README." .
+
+kg:Repository a rdfs:Class ;
+    rdfs:label "Repository" ;
+    rdfs:comment "The Git repository whose local contents are described." ;
+    rdfs:seeAlso kg:builtOn,
+        kg:illustrates,
+        kg:inCategory,
+        kg:listsProject,
+        kg:taggedWith .
+
+kg:Technology a rdfs:Class ;
+    rdfs:label "Technology" ;
+    rdfs:comment "A language, runtime, or build format tagged in the README." .
+
+kg:repository a kg:Repository ;
+    rdfs:label "Adam Patterson’s GitHub profile repository" ;
+    dct:hasPart kg:license,
+        kg:profile,
+        kg:resume,
+        kg:skill,
+        kg:transport ;
+    dct:license kg:license ;
+    dct:source <README.md> ;
+    rdfs:comment "Profile README, public project catalog, résumé, and supporting assets." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/adamjpatterson> ;
+    kg:listsProject kg:development-container-template,
+        kg:dialog,
+        kg:etc_jupyterlab_telemetry_library,
+        kg:flatten_iterables,
+        kg:js-html-renderer,
+        kg:memoiz,
+        kg:meta-prompting,
+        kg:network-services,
+        kg:neural-lab,
+        kg:notation,
+        kg:persistence,
+        kg:port-peer,
+        kg:pydot-flow,
+        kg:scalability,
+        kg:semantic-knowledge-graph,
+        kg:socketnaut,
+        kg:streams-logger,
+        kg:the-data-science-project,
+        kg:typescript-full-stack-monorepo-template ;
+    schema:about kg:adam-patterson .
+
+kg:builtOn a rdf:Property ;
+    rdfs:label "built on" ;
+    rdfs:comment "Identifies a project explicitly described as built on another project." ;
+    rdfs:domain kg:Project ;
+    rdfs:range kg:Project .
+
+kg:category-ai-orchestration a kg:ProjectCategory ;
+    rdfs:label "AI model orchestration" ;
+    dct:source <README.md#ai-model-orchestration> .
+
+kg:category-educational-projects a kg:ProjectCategory ;
+    rdfs:label "Educational projects" ;
+    dct:source <README.md#educational-projects> .
+
+kg:category-jupyterlab a kg:ProjectCategory ;
+    rdfs:label "JupyterLab" ;
+    dct:source <README.md#jupyterlab> .
+
+kg:development-container-template a kg:Project ;
+    rdfs:label "Development Container Template" ;
+    dct:source <README.md#development-container-template> ;
+    rdfs:comment "Provides a development container template for running coding agents in an isolated environment." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/development-container-template> ;
+    kg:inCategory kg:category-project-templates ;
+    kg:taggedWith kg:technology-bash,
+        kg:technology-dockerfile .
+
+kg:dialog a kg:Project ;
+    rdfs:label "Dialog" ;
+    dct:source <README.md#dialog> ;
+    rdfs:comment "Orchestrates speech recognition, speech synthesis, and language models for conversational voice calls." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/dialog> ;
+    kg:inCategory kg:category-ai-orchestration ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:educational-technology-collective a schema:Organization ;
+    rdfs:label "Educational Technology Collective" ;
+    dct:source <README.md> ;
+    schema:url <https://github.com/educational-technology-collective> .
+
+kg:etc_jupyterlab_telemetry_library a kg:Project ;
+    rdfs:label "JupyterLab Telemetry" ;
+    dct:isPartOf kg:educational-technology-collective ;
+    dct:source <README.md#jupyterlab-telemetry> ;
+    rdfs:comment "Captures JupyterLab events and was deployed in the Coursera learning environment." ;
+    rdfs:seeAlso <https://github.com/educational-technology-collective/etc_jupyterlab_telemetry_library> ;
+    kg:inCategory kg:category-jupyterlab ;
+    kg:taggedWith kg:technology-javascript,
+        kg:technology-python ;
+    schema:codeRepository <https://github.com/educational-technology-collective/etc_jupyterlab_telemetry_library> .
+
+kg:flatten_iterables a kg:Project ;
+    rdfs:label "Flatten It" ;
+    dct:source <README.md#flatten-it> ;
+    rdfs:comment "Iteratively flattens iterables into a dictionary keyed by paths to values." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/flatten_iterables> ;
+    kg:inCategory kg:category-tools-and-utilities ;
+    kg:taggedWith kg:technology-python .
+
+kg:illustrates a rdf:Property ;
+    rdfs:label "illustrates" ;
+    rdfs:comment "Identifies the subject depicted by a repository asset." ;
+    rdfs:domain schema:ImageObject ;
+    rdfs:range kg:Project .
+
+kg:inCategory a rdf:Property ;
+    rdfs:label "in category" ;
+    rdfs:comment "Places a project under its README section." ;
+    rdfs:domain kg:Project ;
+    rdfs:range kg:ProjectCategory .
+
+kg:js-html-renderer a kg:Project ;
+    rdfs:label "JS HTML Renderer" ;
+    dct:source <README.md#js-html-renderer> ;
+    rdfs:comment "Provides a JavaScript DSL for rendering HTML on the client or server." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/js-html-renderer> ;
+    kg:inCategory kg:category-tools-and-utilities ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:listsProject a rdf:Property ;
+    rdfs:label "lists project" ;
+    rdfs:comment "Lists a project in the public portfolio." ;
+    rdfs:domain kg:Repository ;
+    rdfs:range kg:Project .
+
+kg:mads a schema:EducationalOccupationalCredential ;
+    rdfs:label "Master of Applied Data Science" ;
+    dct:source <Adam_Patterson_Resume.pdf> ;
+    rdfs:seeAlso <https://www.si.umich.edu/programs/master-applied-data-science> .
+
+kg:memoiz a kg:Project ;
+    rdfs:label "Memoiz" ;
+    dct:source <README.md#memoiz> ;
+    rdfs:comment "Memoizes Python functions and methods with a decorator that derives cache behavior from arguments." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/memoiz> ;
+    kg:inCategory kg:category-tools-and-utilities ;
+    kg:taggedWith kg:technology-python .
+
+kg:meta-prompting a kg:Project ;
+    rdfs:label "Meta-prompting Skills" ;
+    dct:source <README.md#meta-prompting-skills> ;
+    rdfs:comment "Experiments with self-generated prompts and the effect of instruction hierarchy on conversation context." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/meta-prompting> ;
+    kg:inCategory kg:category-agent-skills ;
+    kg:taggedWith kg:technology-markdown .
+
+kg:neural-lab a kg:Project ;
+    rdfs:label "Neural Lab" ;
+    dct:source <README.md#neural-lab> ;
+    rdfs:comment "Models individual neurons and their connections explicitly for education and experimentation." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/neural-lab/> ;
+    kg:inCategory kg:category-educational-projects ;
+    kg:taggedWith kg:technology-python .
+
+kg:notation a kg:Project ;
+    rdfs:label "Notation" ;
+    dct:source <README.md#notation> ;
+    rdfs:comment "Attaches metadata to Python functions and methods through decorators and retrieves it from a registry." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/notation> ;
+    kg:inCategory kg:category-tools-and-utilities ;
+    kg:taggedWith kg:technology-python .
+
+kg:persistence a kg:Project ;
+    rdfs:label "Persistence" ;
+    dct:source <README.md#persistence> ;
+    rdfs:comment "Coordinates concurrent filesystem access through hierarchical locks, file replacement by rename, and optional directory sync." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/persistence> ;
+    kg:inCategory kg:category-infrastructure ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:port-peer a kg:Project ;
+    rdfs:label "Port Peer" ;
+    dct:source <README.md#port-peer> ;
+    rdfs:comment "Calls functions across threads and returns their results or errors to the caller." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/port-peer> ;
+    kg:inCategory kg:category-infrastructure ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:profile a schema:DigitalDocument ;
+    rdfs:label "Profile README" ;
+    dct:source <README.md> ;
+    rdfs:comment "Professional summary and categorized public project catalog." ;
+    schema:about kg:adam-patterson .
+
+kg:pydot-flow a kg:Project ;
+    rdfs:label "Pydot Flow" ;
+    dct:source <README.md#pydot-flow> ;
+    rdfs:comment "Provides a fluent Python API for building Graphviz diagrams through Pydot." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/pydot-flow> ;
+    kg:inCategory kg:category-tools-and-utilities ;
+    kg:taggedWith kg:technology-python .
+
+kg:resume a schema:DigitalDocument ;
+    rdfs:label "Adam Patterson résumé" ;
+    dct:source <Adam_Patterson_Resume.pdf> ;
+    rdfs:comment "Education, professional experience, research contributions, and selected open-source projects." ;
+    schema:about kg:adam-patterson .
+
+kg:scalability a kg:Project ;
+    rdfs:label "Scalability" ;
+    dct:source <README.md#scalability> ;
+    rdfs:comment "Scales Node.js modules across worker threads while providing a type-safe service API." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/scalability> ;
+    kg:builtOn kg:network-services ;
+    kg:inCategory kg:category-infrastructure ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:skill a schema:SoftwareApplication ;
+    rdfs:label "Semantic Knowledge Graph Codex skill" ;
+    dct:isVersionOf kg:semantic-knowledge-graph ;
+    dct:source <.agents/skills/semantic-knowledge-graph-codex/SKILL.md> ;
+    rdfs:comment "Local Codex skill for constructing and updating source-grounded RDF/Turtle graphs in single-file or modular form, validating syntax and connectivity, and exporting offline HTML, SVG, Mermaid, and Markdown views." ;
+    schema:softwareVersion "0.7.0" .
+
+kg:streams-logger a kg:Project ;
+    rdfs:label "Streams Logger" ;
+    dct:source <README.md#streams-logger> ;
+    rdfs:comment "Builds type-safe logging pipelines from native Node.js streams and configurable logging components." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/streams-logger> ;
+    kg:inCategory kg:category-infrastructure ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:taggedWith a rdf:Property ;
+    rdfs:label "tagged with" ;
+    rdfs:comment "Records a technology tag displayed beside a project." ;
+    rdfs:domain kg:Project ;
+    rdfs:range kg:Technology .
+
+kg:technology-bash a kg:Technology ;
+    rdfs:label "Bash" .
+
+kg:technology-dockerfile a kg:Technology ;
+    rdfs:label "Dockerfile" .
+
+kg:technology-javascript a kg:Technology ;
+    rdfs:label "JavaScript" .
+
+kg:the-data-science-project a kg:Project ;
+    rdfs:label "The Data Science Project" ;
+    dct:source <README.md#the-data-science-project> ;
+    rdfs:comment "Offers two Python data science project layouts inspired by IMRaD." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/the-data-science-project> ;
+    kg:inCategory kg:category-project-templates ;
+    kg:taggedWith kg:technology-python .
+
+kg:transport a schema:ImageObject ;
+    rdfs:label "Socketnaut transport diagram" ;
+    dct:source <socketnaut_transport.png> ;
+    rdfs:comment "Supporting diagram for Socketnaut." ;
+    kg:illustrates kg:socketnaut .
+
+kg:typescript-full-stack-monorepo-template a kg:Project ;
+    rdfs:label "Full-stack Monorepo Template" ;
+    dct:source <README.md#full-stack-monorepo-template> ;
+    rdfs:comment "Provides a minimal full-stack TypeScript monorepo with an HTTPS API and a web frontend." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/typescript-full-stack-monorepo-template> ;
+    kg:inCategory kg:category-project-templates ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:university-of-michigan a schema:CollegeOrUniversity ;
+    rdfs:label "University of Michigan" ;
+    dct:source <Adam_Patterson_Resume.pdf> .
+
+kg:category-agent-skills a kg:ProjectCategory ;
+    rdfs:label "Agent skills" ;
+    dct:source <README.md#agent-skills> .
+
+kg:license a schema:DigitalDocument ;
+    rdfs:label "Repository MIT license" ;
+    dct:source <LICENSE> ;
+    rdfs:comment "MIT license with a 2023 Adam Patterson copyright notice." .
+
+kg:network-services a kg:Project ;
+    rdfs:label "Network⬄Services" ;
+    dct:source <README.md#networkservices> ;
+    rdfs:comment "Exposes services through a type-safe API over a network or compatible duplex stream." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/network-services> ;
+    kg:inCategory kg:category-infrastructure ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:semantic-knowledge-graph a kg:Project ;
+    rdfs:label "Semantic Knowledge Graph Skills" ;
+    dct:source <README.md#semantic-knowledge-graph-skills> ;
+    rdfs:comment "Builds connected, emergent semantic knowledge graphs in RDF/Turtle with optional offline HTML, SVG, Mermaid, and Markdown views; explores whether explicit relationships help language models reason over a corpus." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/semantic-knowledge-graph> ;
+    kg:inCategory kg:category-agent-skills ;
+    kg:taggedWith kg:technology-markdown .
+
+kg:socketnaut a kg:Project ;
+    rdfs:label "Socketnaut" ;
+    dct:source <README.md#socketnaut> ;
+    rdfs:comment "Scales native Node.js servers by distributing incoming TCP sockets across a server pool." ;
+    rdfs:seeAlso <https://github.com/adamjpatterson/socketnaut> ;
+    kg:inCategory kg:category-infrastructure ;
+    kg:taggedWith kg:technology-node-js,
+        kg:technology-typescript .
+
+kg:technology-markdown a kg:Technology ;
+    rdfs:label "Markdown" .
+
+kg:adam-patterson a schema:Person ;
+    rdfs:label "Adam Patterson" ;
+    dct:source <Adam_Patterson_Resume.pdf> ;
+    rdfs:comment "Full-stack software engineer and data engineer. The résumé lists data architecture and software engineering roles at the University of Michigan and a systems analyst role at Washtenaw Community College." ;
+    schema:alumniOf kg:university-of-michigan ;
+    schema:hasCredential kg:mads .
+
+kg:category-project-templates a kg:ProjectCategory ;
+    rdfs:label "Project templates" ;
+    dct:source <README.md#project-templates> .
+
+kg:category-tools-and-utilities a kg:ProjectCategory ;
+    rdfs:label "Tools and utilities" ;
+    dct:source <README.md#tools-and-utilities> .
+
+kg:category-infrastructure a kg:ProjectCategory ;
+    rdfs:label "Infrastructure" ;
+    dct:source <README.md#infrastructure> .
+
+kg:technology-python a kg:Technology ;
+    rdfs:label "Python" .
+
+kg:technology-node-js a kg:Technology ;
+    rdfs:label "Node.js" .
+
+kg:technology-typescript a kg:Technology ;
+    rdfs:label "TypeScript" .
+
